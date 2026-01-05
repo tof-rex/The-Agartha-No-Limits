@@ -1,0 +1,161 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #36393f;       /* Discord dark background6 */
+  color: #eeeeef;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.4); /* translucent header bar */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.server-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;   /* circle icon */
+  margin-right: 1rem;
+  box-shadow: 0 0 8px rgba(0,0,0,0.7);
+}
+
+.server-name {
+  font-size: 2rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+  margin: 0;
+}
+
+.join-button {
+  background-color: #5865F2;  /* Discord blurple */
+  color: #eeeeef;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.3rem;
+  font-weight: bold;
+  font-size: 1rem;
+  box-shadow: inset 0 -0.6em 0 rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.join-button:hover {
+  box-shadow: inset 0 0 100px rgba(255,255,255,0.3); /* hover “fill” effect7 */
+}
+.join-button:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  padding: 2rem;
+  gap: 2rem;
+}
+.channels-panel, .members-panel {
+  background: rgba(255,255,255,0.07);
+  border-radius: 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.channels-panel h2, .members-panel h2 {
+  margin: 0;
+  padding: 1rem;
+  background: rgba(0,0,0,0.3);
+  font-weight: 600;
+}
+.channels-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  overflow-y: auto;
+}
+.channels-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.channels-list li:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.members-list {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.member-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.member-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 0.8rem;
+  box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+.member-item .username {
+  font-weight: 500;
+}
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+.status-online { background: #43B581; }   /* green online */
+.status-idle   { background: #FAA61A; }  /* yellow idle */
+.status-dnd    { background: #F04747; }  /* red do-not-disturb */
+
+#toggle-offline {
+  margin: 1rem;
+  padding: 0.5rem;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 0.3rem;
+  color: inherit;
+  cursor: pointer;
+  align-self: flex-end;
+}
+#toggle-offline:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Responsive: stack panels on narrow screens */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+  }
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .join-button {
+    margin-top: 1rem;
+    align-self: flex-end;
+  }
+}
